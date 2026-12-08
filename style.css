@@ -395,3 +395,12 @@ p + p { margin-top: 1rem; }
   .nav-links a { font-size: 0.8rem; }
   .container { padding: 0 1.25rem; }
 }
+
+.hero-photo {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  margin-bottom: 20px;
+}
