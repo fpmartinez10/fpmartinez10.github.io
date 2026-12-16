@@ -3,6 +3,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    # Monthly rebuild so the years of experience on the home page stay current.
+    - cron: '0 6 1 * *'
 permissions:
   contents: read
   pages: write

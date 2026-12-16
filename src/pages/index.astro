@@ -5,9 +5,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SocialRow from '../components/SocialRow.astro';
 import Icon from '../components/Icon.astro';
 import photo from '../assets/photo.jpg';
-import { site } from '../data/site';
+import Flag from '../components/Flag.astro';
+import { site, yearsOfExperience } from '../data/site';
 
 const work = (await getCollection('work')).sort((a, b) => b.data.start.localeCompare(a.data.start));
+const years = yearsOfExperience();
+const jobs = work.filter((w) => w.data.kind === 'job');
+const education = work.filter((w) => w.data.kind === 'education');
+const groups = [{ label: 'Jobs', items: jobs }, { label: 'Education', items: education }];
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const shownProjects = projects.slice(0, 4);
 const extra = projects.length - shownProjects.length;
@@ -20,7 +25,10 @@ const tile = 'flex h-11 w-11 items-center justify-center rounded-xl border borde
     <div>
       <p class="text-sm font-semibold uppercase tracking-widest text-accent">{site.role}</p>
       <h1 class="mt-2 text-4xl font-semibold sm:text-5xl">{site.name}</h1>
-      <p class="mt-4 max-w-xl text-lg leading-relaxed text-muted">{site.focus}</p>
+      <p class="mt-3 max-w-xl text-xl text-muted">{site.tagline}</p>
+      <ul class="mt-4 flex max-w-xl flex-wrap gap-2" aria-label="Skills">
+        {site.keywords.map((k) => <li class="rounded-full bg-accent-soft px-3 py-1 text-sm font-medium text-accent">{k}</li>)}
+      </ul>
       <SocialRow class="mt-6" />
     </div>
   </section>
@@ -28,14 +36,20 @@ const tile = 'flex h-11 w-11 items-center justify-center rounded-xl border borde
   <section class="mt-14 max-w-3xl space-y-4 text-[17px] leading-relaxed" aria-labelledby="about">
     <h2 id="about" class="text-2xl font-semibold">About</h2>
     <p>
-      I am a software engineer for science. At the{' '}
+      I'm a scientific software engineer with {years}+ years building production software for research. At the{' '}
       <a class="text-accent underline underline-offset-2" href="https://cruknbc.org">CRUK National Biomarker Centre</a>{' '}
-      in Manchester I build reproducible, containerised Nextflow pipelines and run them on SLURM HPC clusters.
+      I own Nextflow pipelines for DNA methylation data on SLURM HPC, maintain the mesa R package, and run CI/CD on
+      GitLab and GitHub. I also built an MCP server that lets researchers run approved pipelines through an AI assistant.
     </p>
     <p>
-      I write tested R and Python packages, maintain CI/CD for pipeline testing, and build AI tooling, such as MCP
-      servers, that lets researchers run approved pipelines in plain language. My current domain is epigenomics and
-      DNA methylation for cancer biomarker discovery.
+      Outside work I run{' '}
+      <a class="text-accent underline underline-offset-2" href="https://focalstudio.github.io">Focal Studio</a>, my app studio:
+      iOS and Android apps in TypeScript (React Native, Expo) and Swift (SwiftUI), one live on the App Store, built on my
+      own shared template, CLI and CI/CD.
+    </p>
+    <p>
+      I'm looking for software engineering roles in research software, data pipelines, AI tooling or mobile.
+      MSc Bioinformatics, Wageningen.
     </p>
   </section>
 
@@ -43,15 +57,21 @@ const tile = 'flex h-11 w-11 items-center justify-center rounded-xl border borde
     <h2 id="explore" class="sr-only">Explore</h2>
     <ul class="grid gap-4 sm:grid-cols-2">
       <li>
-        <a href="/work/" class="group flex h-full flex-col rounded-2xl border border-line bg-surface p-6 transition-colors hover:border-accent">
-          <span class="font-display text-2xl font-semibold">Where I've worked</span>
-          <span class="mt-1 flex-1 text-sm leading-relaxed text-muted">Jobs and studies, with dates.</span>
-          <span class="mt-5 flex flex-wrap gap-2" aria-hidden="true">
-            {work.map((w) => (
-              <span class="flex h-12 w-24 items-center justify-center rounded-xl border border-line bg-white p-1.5">
-                {w.data.logo
-                  ? <Image src={w.data.logo} alt="" class="max-h-full max-w-full object-contain" />
-                  : <span class="text-xs font-semibold text-accent">{w.data.initials ?? w.data.org.slice(0, 2)}</span>}
+        <a href="/experience/" class="group flex h-full flex-col rounded-2xl border border-line bg-surface p-6 transition-colors hover:border-accent">
+          <span class="font-display text-2xl font-semibold">Experience</span>
+          <span class="mt-1 text-sm leading-relaxed text-muted">Jobs, education and certificates.</span>
+          <span class="mt-5 flex flex-1 flex-col justify-end gap-4" aria-hidden="true">
+            {groups.map((g) => (
+              <span class="block">
+                <span class="block text-xs font-semibold uppercase tracking-widest text-muted">{g.label}</span>
+                <span class="mt-2 flex flex-wrap gap-2">
+                  {g.items.map((w) => (
+                    <span class="relative flex h-12 w-24 items-center justify-center rounded-xl border border-line bg-white p-1.5">
+                      {w.data.logo && <Image src={w.data.logo} alt="" class="max-h-full max-w-full object-contain" />}
+                      <Flag country={w.data.country} label={false} class="absolute -bottom-1.5 -right-1.5 ring-2 ring-surface" />
+                    </span>
+                  ))}
+                </span>
               </span>
             ))}
           </span>

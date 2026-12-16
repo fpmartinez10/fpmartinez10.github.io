@@ -12,6 +12,7 @@ const work = defineCollection({
       start: z.string().regex(/^\d{4}(-\d{2})?$/),
       end: z.string().regex(/^\d{4}(-\d{2})?$/).optional(), // omitted = present
       location: z.string().optional(),
+      country: z.enum(['ES', 'NL', 'GB']),
       url: z.url().optional(),
       logo: image().optional(),
       initials: z.string().optional(), // badge text when there is no logo file
@@ -45,7 +46,7 @@ const publications = defineCollection({
 
 const certificates = defineCollection({
   loader: file('./src/data/certificates.yaml'),
-  schema: z.object({ title: z.string(), issuer: z.string() }),
+  schema: ({ image }) => z.object({ title: z.string(), issuer: z.string(), logo: image().optional() }),
 });
 
 export const collections = { work, projects, publications, certificates };

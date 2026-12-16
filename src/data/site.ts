@@ -2,9 +2,10 @@
 export const site = {
   name: 'Felipe P. Martinez',
   role: 'Scientific Software Engineer',
-  headline: 'Scientific Software Engineer for Genomics',
-  focus:
-    'I build reliable research software: production Nextflow pipelines on HPC, tested R and Python packages, CI/CD, and AI tools such as MCP servers that let scientists run pipelines in plain language. Current domain: epigenomics and DNA methylation for cancer biomarkers.',
+  tagline: 'Research software that runs in production.',
+  keywords: ['Python', 'R', 'TypeScript', 'Swift', 'Nextflow', 'HPC / SLURM', 'CI/CD', 'MCP & LLM tooling', 'DNA methylation'],
+  // First professional role. Years of experience are computed from this at every build.
+  careerStart: '2024-04',
   url: 'https://fpmartinez10.github.io',
   email: 'fpmartinez10@gmail.com',
   repo: 'https://github.com/fpmartinez10/fpmartinez10.github.io',
@@ -20,8 +21,14 @@ export const site = {
 } as const;
 
 export const nav = [
-  { href: '/work/', label: 'Work' },
+  { href: '/experience/', label: 'Experience' },
   { href: '/projects/', label: 'Projects' },
   ...(site.showPublications ? [{ href: '/publications/', label: 'Publications' }] : []),
   { href: '/contact/', label: 'Contact' },
 ];
+
+// Whole years since careerStart, at build time. The deploy workflow rebuilds monthly.
+export function yearsOfExperience(now = new Date()): number {
+  const [y, m] = site.careerStart.split('-').map(Number);
+  return now.getFullYear() - y - (now.getMonth() + 1 < m ? 1 : 0);
+}

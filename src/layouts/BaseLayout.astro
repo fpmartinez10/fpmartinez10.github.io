@@ -4,7 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
 interface Props { title?: string; description?: string; }
-const { title, description = `${site.role} working on ${site.focus.toLowerCase()}` } = Astro.props;
+const { title, description = `${site.role}. ${site.tagline} Python, R, TypeScript, Swift, Nextflow and AI tooling.` } = Astro.props;
 const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.role}`;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const og = new URL('/og-image.png', site.url).href;

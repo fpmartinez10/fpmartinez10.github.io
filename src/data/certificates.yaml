@@ -1,3 +1,4 @@
 - id: nvidia-fdl
   title: Fundamentals of Deep Learning
   issuer: NVIDIA
+  logo: ../assets/logos/nvidia.svg

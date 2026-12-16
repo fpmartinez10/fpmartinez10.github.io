@@ -1,0 +1,22 @@
+---
+// Small inline SVG flags. SVG, not emoji: Windows renders emoji flags as letters.
+interface Props { country: 'ES' | 'NL' | 'GB'; label?: boolean; class?: string; }
+const { country, label = true, class: cls = '' } = Astro.props;
+const names = { ES: 'Spain', NL: 'Netherlands', GB: 'United Kingdom' } as const;
+---
+<svg viewBox="0 0 30 20" class:list={['inline-block h-3.5 w-[21px] shrink-0 rounded-[3px] ring-1 ring-black/15', cls]}
+  role={label ? 'img' : undefined} aria-label={label ? names[country] : undefined} aria-hidden={label ? undefined : 'true'}>
+  {country === 'NL' && (<>
+    <rect width="30" height="7" fill="#AE1C28" /><rect y="7" width="30" height="6" fill="#fff" /><rect y="13" width="30" height="7" fill="#21468B" />
+  </>)}
+  {country === 'ES' && (<>
+    <rect width="30" height="20" fill="#AA151B" /><rect y="5" width="30" height="10" fill="#F1BF00" />
+  </>)}
+  {country === 'GB' && (<>
+    <rect width="30" height="20" fill="#012169" />
+    <path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="4" />
+    <path d="M0 0L30 20M30 0L0 20" stroke="#C8102E" stroke-width="1.6" />
+    <path d="M15 0V20M0 10H30" stroke="#fff" stroke-width="6" />
+    <path d="M15 0V20M0 10H30" stroke="#C8102E" stroke-width="3.4" />
+  </>)}
+</svg>

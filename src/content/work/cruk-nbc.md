@@ -1,6 +1,7 @@
 ---
 org: Cancer Research UK National Biomarker Centre
 role: Senior Bioinformatician
+country: GB
 kind: job
 start: "2025-06"
 location: Manchester, UK
