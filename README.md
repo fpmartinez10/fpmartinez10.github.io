@@ -13,7 +13,7 @@ npm run build    # type check + static build into dist/
 | What | Where |
 |---|---|
 | Name, links, feature flags | `src/data/site.ts` |
-| Jobs and education (set `country` for the flag) | `src/content/work/*.md` (logos in `src/assets/logos/`) |
+| Jobs and education | `src/content/work/*.md` (logos in `src/assets/logos/`) |
 | Projects | `src/content/projects/*.md` |
 | Publications | `src/data/publications.yaml`, then set `showPublications: true` in `site.ts` |
 | Certificates | `src/data/certificates.yaml` |

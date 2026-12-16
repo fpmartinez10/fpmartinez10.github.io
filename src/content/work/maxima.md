@@ -1,7 +1,6 @@
 ---
 org: Prinses Máxima Centrum voor kinderoncologie
 role: Internship Trainee
-country: NL
 kind: job
 start: "2024-04"
 end: "2025-02"

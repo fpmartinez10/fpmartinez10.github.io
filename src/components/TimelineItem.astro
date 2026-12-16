@@ -2,7 +2,6 @@
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import { render } from 'astro:content';
-import Flag from './Flag.astro';
 interface Props { entry: CollectionEntry<'work'>; }
 const { entry } = Astro.props;
 const d = entry.data;
@@ -30,7 +29,7 @@ const initials = d.initials ?? d.org.split(/\s+/).filter((w) => /^[A-Z]/.test(w)
         </div>
         <p class="mt-0.5 text-[15px]">
           {d.url ? <a href={d.url} class="hover:text-accent hover:underline" rel="noopener">{d.org}</a> : d.org}
-          <span class="mt-1 flex items-center gap-1.5 text-muted"><Flag country={d.country} />{d.location}</span>
+          <span class="mt-1 block text-muted">{d.location}</span>
         </p>
         <div class="prose prose-sm mt-3 max-w-none text-muted prose-li:my-1 prose-ul:my-0 prose-ul:pl-4 dark:prose-invert empty:hidden"><Content /></div>
       </div>
