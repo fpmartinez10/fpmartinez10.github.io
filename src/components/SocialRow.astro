@@ -1,0 +1,24 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+interface Props { email?: boolean; class?: string; }
+const { email = false, class: cls = '' } = Astro.props;
+const items = [
+  { name: 'github', label: 'GitHub', href: site.socials.github },
+  { name: 'linkedin', label: 'LinkedIn', href: site.socials.linkedin },
+  { name: 'orcid', label: 'ORCID', href: site.socials.orcid },
+  { name: 'scholar', label: 'Google Scholar', href: site.socials.scholar },
+  ...(email ? [{ name: 'mail', label: 'E-mail', href: `mailto:${site.email}` }] : []),
+].filter((i) => i.href);
+---
+<ul class:list={['flex flex-wrap items-center gap-2', cls]}>
+  {items.map((i) => (
+    <li>
+      <a href={i.href} aria-label={i.label} title={i.label}
+         rel={i.href.startsWith('http') ? 'me noopener' : undefined}
+         class="flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-ink transition-colors hover:border-accent hover:text-accent">
+        <Icon name={i.name} />
+      </a>
+    </li>
+  ))}
+</ul>

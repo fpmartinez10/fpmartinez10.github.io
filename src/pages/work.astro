@@ -1,0 +1,35 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TimelineItem from '../components/TimelineItem.astro';
+import Icon from '../components/Icon.astro';
+
+const all = (await getCollection('work')).sort((a, b) => b.data.start.localeCompare(a.data.start));
+const jobs = all.filter((e) => e.data.kind === 'job');
+const education = all.filter((e) => e.data.kind === 'education');
+const certs = await getCollection('certificates');
+---
+<BaseLayout title="Work" description="Work experience and education of Felipe P. Martinez, senior bioinformatician.">
+  <h1 class="text-4xl font-semibold">Work</h1>
+  <p class="mt-3 max-w-2xl text-lg text-muted">Where I have worked and studied.</p>
+
+  <h2 class="mt-12 text-2xl font-semibold">Experience</h2>
+  <ol class="relative mt-6 space-y-6 border-l-2 border-line ml-1.5">
+    {jobs.map((e) => <TimelineItem entry={e} />)}
+  </ol>
+
+  <h2 class="mt-14 text-2xl font-semibold">Education</h2>
+  <ol class="relative mt-6 space-y-6 border-l-2 border-line ml-1.5">
+    {education.map((e) => <TimelineItem entry={e} />)}
+  </ol>
+
+  <h2 class="mt-14 text-2xl font-semibold">Certificates</h2>
+  <ul class="mt-4 space-y-2">
+    {certs.map((c) => (
+      <li class="inline-flex items-center gap-3 rounded-xl border border-line bg-surface px-4 py-3 text-sm">
+        <Icon name="award" class="h-5 w-5 text-accent" />
+        <span><span class="font-medium">{c.data.issuer}</span> · {c.data.title}</span>
+      </li>
+    ))}
+  </ul>
+</BaseLayout>

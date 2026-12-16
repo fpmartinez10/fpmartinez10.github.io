@@ -1,0 +1,8 @@
+# Add entries when papers are out, then set showPublications: true in site.ts.
+# - id: mesa-2027
+#   title: "..."
+#   authors: "Martinez FP, ..."
+#   venue: "..."
+#   year: 2027
+#   doi: "10.xxxx/xxxxx"
+[]

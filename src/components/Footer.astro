@@ -1,0 +1,13 @@
+---
+import { site } from '../data/site';
+---
+<footer class="mt-24 border-t border-line">
+  <div class="mx-auto flex max-w-5xl flex-col gap-2 px-5 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+    <p>© {new Date().getFullYear()} {site.name}</p>
+    <p>
+      Built with <a class="underline underline-offset-2 hover:text-accent" href="https://astro.build">Astro</a> and{' '}
+      <a class="underline underline-offset-2 hover:text-accent" href="https://tailwindcss.com">Tailwind</a> ·{' '}
+      <a class="underline underline-offset-2 hover:text-accent" href={site.repo}>Source</a>
+    </p>
+  </div>
+</footer>

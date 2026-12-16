@@ -1,0 +1,14 @@
+---
+import Icon from './Icon.astro';
+---
+<button id="theme-toggle" type="button" aria-label="Toggle dark mode"
+  class="flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-ink transition-colors hover:border-accent hover:text-accent">
+  <span class="dark:hidden"><Icon name="moon" /></span>
+  <span class="hidden dark:inline"><Icon name="sun" /></span>
+</button>
+<script>
+  document.getElementById('theme-toggle')?.addEventListener('click', () => {
+    const dark = document.documentElement.classList.toggle('dark');
+    localStorage.setItem('theme', dark ? 'dark' : 'light');
+  });
+</script>

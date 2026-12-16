@@ -1,0 +1,57 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SocialRow from '../components/SocialRow.astro';
+import Icon from '../components/Icon.astro';
+import photo from '../assets/photo.jpg';
+import { site } from '../data/site';
+
+const cards = [
+  { href: '/work/', icon: 'briefcase', title: 'Work', text: 'Where I have worked and studied, with dates.' },
+  { href: '/projects/', icon: 'grid', title: 'Projects', text: 'Pipelines, an R package and AI tooling for research.' },
+  ...(site.showPublications ? [{ href: '/publications/', icon: 'book', title: 'Publications', text: 'Papers and preprints.' }] : []),
+  { href: '/contact/', icon: 'mail', title: 'Contact', text: 'Interested in working together? Get in touch.' },
+];
+---
+<BaseLayout>
+  <section class="flex flex-col items-start gap-8 sm:flex-row sm:items-center sm:gap-12">
+    <Image src={photo} alt={`Portrait of ${site.name}`} width={320} height={320} loading="eager"
+      class="h-40 w-40 shrink-0 rounded-full object-cover ring-4 ring-accent-soft sm:h-52 sm:w-52" />
+    <div>
+      <p class="text-sm font-semibold uppercase tracking-widest text-accent">{site.role}</p>
+      <h1 class="mt-2 text-4xl font-semibold sm:text-5xl">{site.name}</h1>
+      <p class="mt-4 max-w-xl text-lg leading-relaxed text-muted">{site.focus}</p>
+      <SocialRow class="mt-6" />
+    </div>
+  </section>
+
+  <section class="mt-14 max-w-3xl space-y-4 text-[17px] leading-relaxed" aria-labelledby="about">
+    <h2 id="about" class="text-2xl font-semibold">About</h2>
+    <p>
+      I am a senior bioinformatician at the{' '}
+      <a class="text-accent underline underline-offset-2" href="https://cruknbc.org">CRUK National Biomarker Centre</a>{' '}
+      in Manchester. I build reproducible, containerised pipelines for DNA methylation and cancer biomarker discovery,
+      and I run them on SLURM HPC clusters.
+    </p>
+    <p>
+      I also write R packages in Bioconductor style, maintain CI/CD for pipeline testing, and build AI tooling that lets
+      researchers run approved pipelines in plain language.
+    </p>
+  </section>
+
+  <section class="mt-14" aria-labelledby="explore">
+    <h2 id="explore" class="sr-only">Explore</h2>
+    <ul class:list={['grid gap-4', cards.length === 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-3']}>
+      {cards.map((c) => (
+        <li>
+          <a href={c.href} class="group flex h-full flex-col rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-accent">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-accent-soft text-accent"><Icon name={c.icon} /></span>
+            <span class="mt-4 text-lg font-semibold">{c.title}</span>
+            <span class="mt-1 flex-1 text-sm leading-relaxed text-muted">{c.text}</span>
+            <span class="mt-4 inline-flex items-center gap-1 text-sm font-medium text-accent">Open <Icon name="arrow" class="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>
