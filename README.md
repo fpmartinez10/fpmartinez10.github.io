@@ -1,6 +1,6 @@
 # fpmartinez10.github.io
 
-Personal site of Felipe P. Martinez. Built with [Astro](https://astro.build) and Tailwind, deployed with the GitHub Pages Action.
+Personal site of Felipe P. Martinez. Built with [Astro](https://astro.build) and Tailwind, deployed with the GitHub Pages Action. Structure inspired by [joon-klaps.github.io](https://joon-klaps.github.io); no code copied.
 
 ```bash
 npm install

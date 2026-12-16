@@ -26,7 +26,7 @@ const key = import.meta.env.PUBLIC_WEB3FORMS_KEY as string | undefined;
   </form>
 ) : (
   <p class="rounded-2xl border border-line bg-surface p-5 text-[15px]">
-    The contact form is offline. Please write to
+    The contact form is offline. Please write to{' '}
     <a class="font-medium text-accent underline" href={`mailto:${site.email}`}>{site.email}</a>.
   </p>
 )}

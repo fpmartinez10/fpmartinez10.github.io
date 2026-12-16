@@ -14,10 +14,9 @@ const items = [
 <ul class:list={['flex flex-wrap items-center gap-2', cls]}>
   {items.map((i) => (
     <li>
-      <a href={i.href} aria-label={i.label} title={i.label}
-         rel={i.href.startsWith('http') ? 'me noopener' : undefined}
-         class="flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-ink transition-colors hover:border-accent hover:text-accent">
-        <Icon name={i.name} />
+      <a href={i.href}          rel={i.href.startsWith('http') ? 'me noopener' : undefined}
+         class="inline-flex h-11 items-center gap-2 rounded-full border border-line bg-surface px-4 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent">
+        <Icon name={i.name} class="h-5 w-5" />{i.label}
       </a>
     </li>
   ))}
