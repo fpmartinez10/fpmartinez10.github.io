@@ -1,0 +1,66 @@
+---
+import { site } from '../data/site';
+const key = import.meta.env.PUBLIC_WEB3FORMS_KEY as string | undefined;
+---
+{key ? (
+  <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" class="space-y-5" novalidate>
+    <input type="hidden" name="access_key" value={key} />
+    <input type="hidden" name="subject" value="Message from fpmartinez10.github.io" />
+    <input type="hidden" name="from_name" value="Personal site" />
+    <input type="hidden" name="redirect" value={`${site.url}/contact/?sent=1`} />
+    <!-- Honeypot: hidden from people, bots fill it. Web3Forms drops any submission that ticks it. -->
+    <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <div>
+      <label for="email" class="mb-1.5 block text-sm font-medium">E-mail</label>
+      <input id="email" name="email" type="email" required autocomplete="email"
+        class="min-h-11 w-full rounded-xl border border-line bg-surface px-4 py-2.5 text-base" />
+    </div>
+    <div>
+      <label for="message" class="mb-1.5 block text-sm font-medium">Message</label>
+      <textarea id="message" name="message" rows="6" required
+        class="w-full rounded-xl border border-line bg-surface px-4 py-3 text-base"></textarea>
+    </div>
+    <button type="submit" id="send"
+      class="inline-flex min-h-11 items-center justify-center rounded-full bg-accent px-7 text-base font-semibold text-bg transition-opacity hover:opacity-90 disabled:opacity-60">Send email</button>
+    <p id="form-status" role="status" aria-live="polite" class="min-h-6 text-sm"></p>
+  </form>
+) : (
+  <p class="rounded-2xl border border-line bg-surface p-5 text-[15px]">
+    The contact form is offline. Please write to{' '}
+    <a class="font-medium text-accent underline" href={`mailto:${site.email}`}>{site.email}</a>.
+  </p>
+)}
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const status = document.getElementById('form-status');
+  const btn = document.getElementById('send') as HTMLButtonElement | null;
+  if (new URLSearchParams(location.search).has('sent') && status) {
+    status.textContent = 'Thank you. Your message is sent.';
+    status.className = 'min-h-6 text-sm text-accent';
+  }
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form.reportValidity() || !status || !btn) return;
+    btn.disabled = true;
+    status.className = 'min-h-6 text-sm text-muted';
+    status.textContent = 'Sending…';
+    try {
+      const body = Object.fromEntries(new FormData(form));
+      const res = await fetch(form.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(body),
+      });
+      const json = await res.json();
+      if (!json.success) throw new Error(json.message);
+      form.reset();
+      status.className = 'min-h-6 text-sm text-accent';
+      status.textContent = 'Thank you. Your message is sent.';
+    } catch {
+      status.className = 'min-h-6 text-sm text-red-700 dark:text-red-400';
+      status.textContent = 'Sending failed. Please try again or use the e-mail link above.';
+    } finally {
+      btn.disabled = false;
+    }
+  });
+</script>

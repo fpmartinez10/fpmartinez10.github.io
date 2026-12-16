@@ -1,0 +1,13 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+<BaseLayout title="Projects" description="Bioinformatics pipelines, an R/Bioconductor package, AI tooling for HPC and an independent app studio.">
+  <h1 class="text-4xl font-semibold">Projects</h1>
+  <p class="mt-3 max-w-2xl text-lg text-muted">Pipelines, packages and tools I build. The tags show the skills each one uses.</p>
+  <ul class="mt-10 grid gap-5 md:grid-cols-2">
+    {projects.map((p) => <li><ProjectCard project={p} /></li>)}
+  </ul>
+</BaseLayout>

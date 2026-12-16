@@ -1,0 +1,32 @@
+---
+// Publications page. Generated only when site.showPublications is true.
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SocialRow from '../components/SocialRow.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+
+export function getStaticPaths() {
+  return site.showPublications ? [{ params: { section: 'publications' } }] : [];
+}
+const pubs = (await getCollection('publications')).sort((a, b) => b.data.year - a.data.year);
+---
+<BaseLayout title="Publications" description="Publications by Felipe P. Martinez.">
+  <h1 class="text-4xl font-semibold">Publications</h1>
+  <div class="mt-4 flex flex-wrap items-center gap-4">
+    <SocialRow />
+    <p class="text-sm text-muted">Profiles: ORCID{site.socials.scholar ? ' and Google Scholar' : ''}.</p>
+  </div>
+  <ol class="mt-10 space-y-6">
+    {pubs.map((p) => (
+      <li class="rounded-2xl border border-line bg-surface p-5">
+        <h2 class="font-sans text-lg font-semibold leading-snug">{p.data.title}</h2>
+        <p class="mt-1 text-sm text-muted">{p.data.authors}</p>
+        <p class="mt-1 text-sm"><em>{p.data.venue}</em>, {p.data.year}</p>
+        <a href={`https://doi.org/${p.data.doi}`} rel="noopener" class="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-accent hover:underline">
+          DOI: {p.data.doi} <Icon name="external" class="h-4 w-4" />
+        </a>
+      </li>
+    ))}
+  </ol>
+</BaseLayout>

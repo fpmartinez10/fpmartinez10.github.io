@@ -1,0 +1,112 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SocialRow from '../components/SocialRow.astro';
+import Icon from '../components/Icon.astro';
+import photo from '../assets/photo.jpg';
+import { site, yearsOfExperience } from '../data/site';
+
+const work = (await getCollection('work')).sort((a, b) => b.data.start.localeCompare(a.data.start));
+const years = yearsOfExperience();
+const jobs = work.filter((w) => w.data.kind === 'job');
+const education = work.filter((w) => w.data.kind === 'education');
+const groups = [{ label: 'Jobs', items: jobs }, { label: 'Education', items: education }];
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const shownProjects = projects.slice(0, 4);
+const extra = projects.length - shownProjects.length;
+const tile = 'flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-bg text-accent';
+---
+<BaseLayout>
+  <section class="flex flex-col items-start gap-8 sm:flex-row sm:items-center sm:gap-12">
+    <Image src={photo} alt={`Portrait of ${site.name}`} width={320} height={320} loading="eager"
+      class="h-40 w-40 shrink-0 rounded-full object-cover ring-4 ring-accent-soft sm:h-52 sm:w-52" />
+    <div>
+      <p class="text-sm font-semibold uppercase tracking-widest text-accent">{site.role}</p>
+      <h1 class="mt-2 text-4xl font-semibold sm:text-5xl">{site.name}</h1>
+      <p class="mt-3 max-w-xl text-xl text-muted">{site.tagline}</p>
+      <ul class="mt-4 flex max-w-xl flex-wrap gap-2" aria-label="Skills">
+        {site.keywords.map((k) => <li class="rounded-full bg-accent-soft px-3 py-1 text-sm font-medium text-accent">{k}</li>)}
+      </ul>
+      <SocialRow class="mt-6" />
+    </div>
+  </section>
+
+  <section class="mt-14 max-w-3xl space-y-4 text-[17px] leading-relaxed" aria-labelledby="about">
+    <h2 id="about" class="text-2xl font-semibold">About</h2>
+    <p>
+      I'm a scientific software engineer with {years}+ years building production software for research. At the{' '}
+      <a class="text-accent underline underline-offset-2" href="https://cruknbc.org">CRUK National Biomarker Centre</a>{' '}
+      I own Nextflow pipelines for DNA methylation data on SLURM HPC, maintain the mesa R package, and run CI/CD on
+      GitLab and GitHub. I also built an MCP server that lets researchers run approved pipelines through an AI assistant.
+    </p>
+    <p>
+      Outside work I run{' '}
+      <a class="text-accent underline underline-offset-2" href="https://focalstudio.github.io">Focal Studio</a>, my app studio:
+      iOS and Android apps in TypeScript (React Native, Expo) and Swift (SwiftUI), one live on the App Store, built on my
+      own shared template, CLI and CI/CD.
+    </p>
+    <p>
+      I'm looking for software engineering roles in research software, data pipelines, AI tooling or mobile.
+      Based in the UK with a Global Talent visa: <strong class="font-semibold">no sponsorship needed</strong>.
+    </p>
+  </section>
+
+  <section class="mt-14" aria-labelledby="explore">
+    <h2 id="explore" class="sr-only">Explore</h2>
+    <ul class="grid gap-4 sm:grid-cols-3">
+      <li class="sm:col-span-2">
+        <a href="/experience/" class="group flex h-full flex-col rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-accent">
+          <span class="font-display text-2xl font-semibold">Experience</span>
+          <span class="mt-1 text-sm leading-relaxed text-muted">Jobs, education and certificates.</span>
+          <span class="mt-4 grid gap-4 sm:grid-cols-2" aria-hidden="true">
+            {groups.map((g) => (
+              <span class="block">
+                <span class="block text-xs font-semibold uppercase tracking-widest text-muted">{g.label}</span>
+                <span class="mt-2 flex flex-wrap gap-2">
+                  {g.items.map((w) => (
+                    <span class="flex h-12 w-24 items-center justify-center rounded-xl border border-line bg-white px-2 py-1.5">
+                      {w.data.logo && <Image src={w.data.logo} alt="" class="max-h-full max-w-full object-contain" />}
+                    </span>
+                  ))}
+                </span>
+              </span>
+            ))}
+          </span>
+        </a>
+      </li>
+      <li>
+        <a href="/projects/" class="group flex h-full flex-col rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-accent">
+          <span class="font-display text-2xl font-semibold">Projects</span>
+          <span class="mt-1 text-sm leading-relaxed text-muted">Pipelines, an R package and AI tooling for research.</span>
+          <span class="mt-4 flex flex-wrap items-center gap-2" aria-hidden="true">
+            {shownProjects.map((p) => <span class={tile}><Icon name={p.data.icon} /></span>)}
+            {extra > 0 && <span class="inline-flex h-11 items-center rounded-xl bg-accent-soft px-3 text-sm font-semibold text-accent">+{extra}</span>}
+          </span>
+        </a>
+      </li>
+      {site.showPublications && (
+        <li>
+          <a href="/publications/" class="group flex h-full flex-col rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-accent">
+            <span class="font-display text-2xl font-semibold">Publications</span>
+            <span class="mt-1 text-sm leading-relaxed text-muted">Papers and preprints.</span>
+            <span class="mt-4 flex gap-2" aria-hidden="true"><span class={tile}><Icon name="book" /></span></span>
+          </a>
+        </li>
+      )}
+      <li class="sm:col-span-3">
+        <a href="/contact/" class="group flex h-full flex-col rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-accent sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+          <span>
+            <span class="block font-display text-2xl font-semibold">Contact</span>
+            <span class="mt-1 block text-sm leading-relaxed text-muted">Open to roles, freelance work and collaboration.</span>
+          </span>
+          <span class="mt-4 flex gap-2 sm:mt-0" aria-hidden="true">
+            <span class={tile}><Icon name="mail" /></span>
+            <span class={tile}><Icon name="linkedin" /></span>
+            <span class={tile}><Icon name="github" /></span>
+          </span>
+        </a>
+      </li>
+    </ul>
+  </section>
+</BaseLayout>

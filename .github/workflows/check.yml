@@ -1,0 +1,31 @@
+name: Check
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build-and-links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          PUBLIC_WEB3FORMS_KEY: ${{ secrets.PUBLIC_WEB3FORMS_KEY }}
+      - name: Link check (lychee)
+        uses: lycheeverse/lychee-action@v2
+        with:
+          # Own-site absolute URLs (canonical, OG image) are not live until deploy.
+          # LinkedIn answers bots with 999; Web3Forms is a POST endpoint.
+          args: >-
+            --no-progress --root-dir "${{ github.workspace }}/dist"
+            --exclude '^https://fpmartinez10\.github\.io'
+            --exclude 'api\.web3forms\.com'
+            --accept '200..=299,429,999'
+            './dist/**/*.html'
+          fail: true

@@ -1,0 +1,21 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+interface Props { project: CollectionEntry<'projects'>; }
+const { data: p } = Astro.props.project;
+---
+<article class="flex h-full flex-col rounded-2xl border border-line bg-surface p-6 transition-colors hover:border-accent/60">
+  <div class="flex items-start gap-4">
+    <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent"><Icon name={p.icon} class="h-6 w-6" /></span>
+    <h3 class="pt-1 text-xl font-semibold leading-snug">{p.title}</h3>
+  </div>
+  <p class="mt-4 flex-1 text-[15px] leading-relaxed text-muted">{p.summary}</p>
+  <ul class="mt-5 flex flex-wrap gap-2" aria-label="Skills and tools">
+    {p.tags.map((t) => <li class="rounded-full border border-line px-3 py-1 text-xs font-medium text-muted">{t}</li>)}
+  </ul>
+  <div class="mt-5 text-sm">
+    {p.url
+      ? <a href={p.url} class="inline-flex min-h-11 items-center gap-1.5 font-medium text-accent hover:underline" rel="noopener">{p.linkLabel ?? 'View on GitHub'} <Icon name="external" class="h-4 w-4" /></a>
+      : <p class="inline-flex min-h-11 items-center text-muted">{p.note}</p>}
+  </div>
+</article>

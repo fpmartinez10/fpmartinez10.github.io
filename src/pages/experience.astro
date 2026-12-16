@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TimelineItem from '../components/TimelineItem.astro';
+
+const all = (await getCollection('work')).sort((a, b) => b.data.start.localeCompare(a.data.start));
+const jobs = all.filter((e) => e.data.kind === 'job');
+const education = all.filter((e) => e.data.kind === 'education');
+const certs = await getCollection('certificates');
+---
+<BaseLayout title="Experience" description="Jobs, education and certificates of Felipe P. Martinez, scientific software engineer.">
+  <h1 class="text-4xl font-semibold">Experience</h1>
+  <p class="mt-3 max-w-2xl text-lg text-muted">Jobs, education and certificates.</p>
+
+  <h2 class="mt-12 text-2xl font-semibold">Jobs</h2>
+  <ol class="relative mt-6 space-y-6 border-l-2 border-line ml-1.5">
+    {jobs.map((e) => <TimelineItem entry={e} />)}
+  </ol>
+
+  <h2 class="mt-14 text-2xl font-semibold">Education</h2>
+  <ol class="relative mt-6 space-y-6 border-l-2 border-line ml-1.5">
+    {education.map((e) => <TimelineItem entry={e} />)}
+  </ol>
+
+  <h2 class="mt-14 text-2xl font-semibold">Certificates</h2>
+  <ul class="mt-4 space-y-2">
+    {certs.map((c) => (
+      <li class="inline-flex items-center gap-4 rounded-xl border border-line bg-surface p-3 pr-5 text-sm">
+        <span class="flex h-12 w-20 shrink-0 items-center justify-center rounded-lg bg-white p-2 ring-1 ring-line">
+          {c.data.logo && <Image src={c.data.logo} alt="" class="max-h-full max-w-full object-contain" />}
+        </span>
+        <span><span class="font-medium">{c.data.issuer}</span> · {c.data.title}</span>
+      </li>
+    ))}
+  </ul>
+</BaseLayout>
